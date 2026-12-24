@@ -392,4 +392,40 @@ describe('scenario-save guard', () => {
     expect(sqlMock.begin).toHaveBeenCalledTimes(1);
     expect(result.success).toBe(true);
   });
+
+  it('passes json columns to the driver as objects, not as JSON strings', async () => {
+    const column = (column_name: string, data_type = 'text') => ({
+      column_name, data_type, udt_name: data_type, is_nullable: 'YES', column_default: null,
+    });
+    const tables: Record<string, unknown[]> = {
+      test_scenarios: [column('id'), column('scenario_code'), column('scenario_name'), column('module_id')],
+      test_scenario_versions: [
+        column('id'), column('scenario_id'), column('metadata', 'jsonb'), column('scenario_definition', 'jsonb'),
+      ],
+      test_scenario_steps: [column('id'), column('scenario_id'), column('input_payload', 'jsonb')],
+    };
+    const inserts: unknown[][] = [];
+    const tx = Object.assign(
+      vi.fn(async (strings: TemplateStringsArray, ...values: unknown[]) => {
+        const query = strings.join(' ');
+        if (query.includes('information_schema')) return tables[String(values[0])] || [];
+        if (query.includes('test_modules')) return [{ id: 'm1', module_code: 'CRM', module_name: 'CRM' }];
+        return [];
+      }),
+      {
+        unsafe: vi.fn(async (query: string, params: unknown[]) => {
+          if (query.includes('test_scenario_versions')) inserts.push(params);
+          return [{ id: 'row-1', version_no: 1 }];
+        }),
+      }
+    );
+
+    await saveScenarioToDatabase(buildValidSaveInput('CRM'), {
+      sql: { begin: (run: (value: unknown) => unknown) => run(tx) } as any,
+    });
+
+    expect(inserts[0]).toContainEqual(
+      expect.objectContaining({ pytest_target: 'projects/CRM/tests/test_page.py' })
+    );
+  });
 });

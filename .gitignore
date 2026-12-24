@@ -113,3 +113,6 @@ apps/dashboard-web/nul
 # local tool output, logs, security scan reports
 .codex-local/
 /tmp/
+
+# test projects created by the dashboard (user data)
+apps/playwright-worker/workspaces/

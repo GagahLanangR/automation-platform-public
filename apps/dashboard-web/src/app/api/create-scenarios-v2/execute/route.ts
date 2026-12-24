@@ -14,6 +14,7 @@ import { AiGeneratedPythonSecurityError, assertAiGeneratedPythonSafe } from '@/l
 import { CreateScenarioV2ArtifactError, createServerArtifactManifest } from '@/lib/create-scenarios/v2-artifact-manifest';
 import { issueCreateScenarioV2ExecutionReceipt } from '@/lib/create-scenarios/v2-execution-receipt';
 import { enqueueQueuedSmokeTest } from '@/lib/create-scenarios/queued-smoke-test';
+import { saveScenarioToDatabase } from '@/lib/create-scenarios/scenario-save';
 import { getSupabaseServer } from '@/lib/supabase/server';
 import { getAuthSessionSecret } from '@/lib/env';
 import { evaluateManualPageDraftQuality, evaluateManualTestDraftQuality } from '@/lib/create-scenarios/quality-guard/manual-draft-quality';
@@ -132,7 +133,7 @@ export async function POST(req: Request) {
 
     // ── Enqueue the validation run through the normal worker queue ──
     const supabaseServer = getSupabaseServer() as unknown as Parameters<typeof enqueueQueuedSmokeTest>[1]['supabaseServer'];
-    const queued = await enqueueQueuedSmokeTest(
+    const enqueueValidation = () => enqueueQueuedSmokeTest(
       {
         projectCode,
         targetTestFilePath: testRelativePath,
@@ -143,6 +144,24 @@ export async function POST(req: Request) {
       },
       { supabaseServer }
     );
+    let queued = await enqueueValidation();
+    if (queued.reasonCode === 'no_matching_scenario') {
+      // The queue can only run a saved scenario and a new project has none. Save this draft
+      // so the first run can start; Step 6 overwrites it in place (same pytest_target).
+      const draft = await saveScenarioToDatabase({
+        projectCode,
+        workspaceCode,
+        scenarioName: manifest.test.selectedFileName.replace(/\.py$/i, ''),
+        description: 'Draft created by the first test run of this project.',
+        workflowMode: 'ai_assist_path',
+        generatedFiles: files,
+        pageDraftResult: { filePathSuggestion: pageRelativePath, summary: { targetUrl } },
+        reviewedTestResult: { targetFilePath: testRelativePath },
+        authoringContext: { source: 'create_scenarios_v2_step5', flowMode: 'create_scenarios_v2', targetUrl },
+        requestedBy: ctx.authId || 'create_scenarios_v2',
+      });
+      if (draft.success) queued = await enqueueValidation();
+    }
     if (!queued.success || !queued.batchId) {
       return NextResponse.json({
         success: false,

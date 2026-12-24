@@ -450,16 +450,6 @@ async function resolveEnumLabels(tx: Sql, columns: TableColumn[]) {
   return byUdt;
 }
 
-function normalizeValueForColumn(column: TableColumn, value: unknown): unknown {
-  if (value === undefined) return null;
-  if (value === null) return null;
-  if (column.data_type === 'json' || column.data_type === 'jsonb') {
-    if (typeof value === 'string') return value;
-    return JSON.stringify(value);
-  }
-  return value;
-}
-
 function setIfColumnExists(
   row: AnyRow,
   columnMap: Map<string, TableColumn>,
@@ -467,7 +457,9 @@ function setIfColumnExists(
   value: unknown
 ) {
   if (!columnMap.has(columnName)) return;
-  row[columnName] = normalizeValueForColumn(columnMap.get(columnName) as TableColumn, value);
+  // postgres.js serializes objects for json/jsonb columns itself; stringifying here would
+  // store a JSON string and break every `metadata ->> 'pytest_target'` lookup.
+  row[columnName] = value ?? null;
 }
 
 function findMissingRequiredColumns(columns: TableColumn[], row: AnyRow): string[] {
