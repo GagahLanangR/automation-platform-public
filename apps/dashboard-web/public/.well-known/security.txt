@@ -1,0 +1,5 @@
+Contact: mailto:security@novaassure.my.id
+Preferred-Languages: id, en
+Canonical: https://novaassure.my.id/.well-known/security.txt
+Policy: https://novaassure.my.id/legal/terms-privacy
+Expires: 2027-06-01T00:00:00.000Z

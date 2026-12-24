@@ -1,0 +1,19 @@
+[Unit]
+Description=Automation Platform Playwright Worker Remote API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/automation-platform/apps/playwright-worker
+EnvironmentFile=/opt/automation-platform/apps/playwright-worker/.env.production
+ExecStart=/opt/automation-platform/apps/playwright-worker/.venv/bin/python -m worker_runtime.remote_management_api
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGINT
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

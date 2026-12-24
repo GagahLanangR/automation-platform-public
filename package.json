@@ -1,0 +1,29 @@
+{
+  "name": "automation-platform",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix apps/dashboard-web run dev --",
+    "build": "npm --prefix apps/dashboard-web run build",
+    "start": "npm --prefix apps/dashboard-web run start",
+    "dev:dashboard": "npm --prefix apps/dashboard-web run dev",
+    "cleanup:project-runtime-url-audit": "npm --prefix apps/dashboard-web run cleanup:project-runtime-url-audit",
+    "cleanup:project-runtime-url-audit:once": "npm --prefix apps/dashboard-web run cleanup:project-runtime-url-audit:once",
+    "smoke:runtime-url": "python apps/playwright-worker/scripts/dashboard_runtime_url_browser_smoke.py",
+    "smoke:project-test-data-mvp6": "npm --prefix apps/dashboard-web run smoke:project-test-data-mvp6 --",
+    "baseline:enterprise-mvp0": "npm --prefix apps/dashboard-web run baseline:enterprise-mvp0 --",
+    "readiness:enterprise-mvp1": "npm --prefix apps/dashboard-web run readiness:enterprise-mvp1 --",
+    "readiness:enterprise-mvp2": "npm --prefix apps/dashboard-web run readiness:enterprise-mvp2 --",
+    "readiness:enterprise-mvp3": "npm --prefix apps/dashboard-web run readiness:enterprise-mvp3 --",
+    "readiness:enterprise-mvp4": "npm --prefix apps/dashboard-web run readiness:enterprise-mvp4 --",
+    "readiness:enterprise-mvp5": "npm --prefix apps/dashboard-web run readiness:enterprise-mvp5 --",
+    "readiness:enterprise-mvp6": "npm --prefix apps/dashboard-web run readiness:enterprise-mvp6 --",
+    "readiness:enterprise-mvp7": "npm --prefix apps/dashboard-web run readiness:enterprise-mvp7 --",
+    "readiness:enterprise-mvp8": "npm --prefix apps/dashboard-web run readiness:enterprise-mvp8 --",
+    "readiness:enterprise-mvp9": "npm --prefix apps/dashboard-web run readiness:enterprise-mvp9 --",
+    "readiness:enterprise-mvp12": "npm --prefix apps/dashboard-web run readiness:enterprise-mvp12 --",
+    "smoke:enterprise-mvp12": "npm --prefix apps/dashboard-web run smoke:enterprise-mvp12 --",
+    "secret:scan": "node scripts/secret-scan.mjs",
+    "secret:scan:staged": "node scripts/secret-scan.mjs --staged",
+    "secret:scan:json": "node scripts/secret-scan.mjs --json"
+  }
+}

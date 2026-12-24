@@ -1,0 +1,22 @@
+[Unit]
+Description=Automation Platform Playwright Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/automation-platform/apps/playwright-worker
+EnvironmentFile=/opt/automation-platform/apps/playwright-worker/.env.production
+ExecStart=/opt/automation-platform/apps/playwright-worker/.venv/bin/python run_worker.py
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGINT
+
+# Small VPS defaults
+Nice=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

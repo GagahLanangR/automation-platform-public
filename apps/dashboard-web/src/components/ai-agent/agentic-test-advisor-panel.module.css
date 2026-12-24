@@ -1,0 +1,237 @@
+.panel {
+  margin: 16px 0;
+  background: var(--qa-bg-surface);
+  border: 1px solid var(--qa-border-default);
+  border-radius: 8px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--qa-border-default);
+  background: var(--qa-bg-surface-elevated);
+  border-radius: 8px 8px 0 0;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--qa-text-main);
+}
+
+.subtitle {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--qa-text-tertiary);
+  line-height: 1.4;
+}
+
+.count {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--qa-border-default);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--qa-text-secondary);
+  background: var(--qa-bg-surface);
+}
+
+.scenarios {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.scenario {
+  border: 1px solid var(--qa-border-default);
+  border-radius: 8px;
+  padding: 14px;
+  background: var(--qa-bg-surface);
+}
+
+.scenarioHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.indexBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.priority,
+.meta {
+  font-size: 12px;
+  color: var(--qa-text-secondary);
+  border: 1px solid var(--qa-border-default);
+  border-radius: 999px;
+  padding: 3px 8px;
+  background: var(--qa-bg-surface-elevated);
+}
+
+.fieldLabel,
+.stepsHeader,
+.datasetLabel {
+  display: block;
+  margin: 10px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--qa-text-secondary);
+}
+
+.textInput,
+.textarea,
+.selectInput,
+.actionSelect,
+.stepInput {
+  width: 100%;
+  border: 1px solid var(--qa-border-default);
+  border-radius: 6px;
+  background: var(--qa-bg-surface);
+  color: var(--qa-text-main);
+  font: inherit;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.textInput,
+.selectInput,
+.actionSelect,
+.stepInput {
+  min-height: 34px;
+  padding: 7px 9px;
+}
+
+.textarea {
+  padding: 8px 9px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.datasetBox {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid var(--qa-border-default);
+  border-radius: 8px;
+  background: var(--qa-bg-surface-elevated);
+}
+
+.warningText {
+  display: block;
+  color: #b45309;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.hintText {
+  display: block;
+  color: var(--qa-text-tertiary);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.stepsList {
+  display: grid;
+  gap: 8px;
+}
+
+.stepRow {
+  display: grid;
+  grid-template-columns: 24px minmax(96px, 130px) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.stepNumber {
+  color: var(--qa-text-tertiary);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.warningList {
+  margin-top: 10px;
+  display: grid;
+  gap: 4px;
+  color: #b45309;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.primaryButton,
+.secondaryButton,
+.dismissButton {
+  min-height: 34px;
+  border-radius: 6px;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--qa-border-default);
+  white-space: nowrap;
+}
+
+.primaryButton {
+  background: var(--qa-bg-primary);
+  color: var(--qa-text-inverse);
+  border-color: var(--qa-bg-primary);
+}
+
+.secondaryButton {
+  background: var(--qa-bg-surface);
+  color: var(--qa-text-main);
+}
+
+.dismissButton {
+  background: transparent;
+  color: var(--qa-text-tertiary);
+}
+
+.primaryButton:hover,
+.secondaryButton:hover,
+.dismissButton:hover {
+  filter: brightness(0.98);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled,
+.dismissButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .stepRow {
+    grid-template-columns: 24px 1fr;
+  }
+
+  .actionSelect,
+  .stepInput {
+    grid-column: 2;
+  }
+}

@@ -1,0 +1,208 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   AiMarkdown — Reusable markdown renderer for AI responses
+   Uses CSS Modules + design tokens for consistency with V1 AI panels.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Prose container — base wrapper */
+.prose {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--qa-text-main, #2d3a35);
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Paragraphs */
+.prose p {
+  margin: 0 0 8px;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Headings */
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin: 12px 0 6px;
+  font-weight: 700;
+  color: var(--qa-text-main, #2d3a35);
+  line-height: 1.35;
+}
+
+.prose h1 { font-size: 15px; }
+.prose h2 { font-size: 14px; }
+.prose h3 { font-size: 13px; }
+.prose h4 { font-size: 12px; }
+
+/* Bold & italic */
+.prose strong {
+  font-weight: 700;
+  color: var(--qa-text-main, #2d3a35);
+}
+
+.prose em {
+  font-style: italic;
+}
+
+/* Inline code */
+.prose code:not(pre code) {
+  font-family: var(--qa-font-mono, 'JetBrains Mono', Consolas, monospace);
+  font-size: 11.5px;
+  background: rgba(99, 102, 241, 0.08);
+  color: #4338ca;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(99, 102, 241, 0.12);
+}
+
+/* Fenced code blocks (rendered via SyntaxHighlighter, but fallback) */
+.prose pre {
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(45, 64, 57, 0.82);
+  background: linear-gradient(180deg, rgba(24, 34, 30, 0.98), rgba(16, 24, 21, 0.98));
+  overflow: hidden;
+}
+
+.prose pre code {
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  display: block;
+  padding: 12px 14px;
+  overflow-x: auto;
+  max-height: 240px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #edf3ef;
+}
+
+/* Lists */
+.prose ul,
+.prose ol {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+.prose li {
+  margin: 3px 0;
+  line-height: 1.55;
+}
+
+.prose li::marker {
+  color: var(--qa-text-sub, #617068);
+}
+
+.prose ol li::marker {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* Nested lists */
+.prose ul ul,
+.prose ol ol,
+.prose ul ol,
+.prose ol ul {
+  margin: 2px 0;
+}
+
+/* Blockquotes */
+.prose blockquote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid rgba(99, 102, 241, 0.4);
+  background: rgba(99, 102, 241, 0.04);
+  border-radius: 0 8px 8px 0;
+  color: var(--qa-text-sub, #617068);
+  font-style: italic;
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Horizontal rule */
+.prose hr {
+  margin: 12px 0;
+  border: none;
+  border-top: 1px solid var(--qa-border, #dfe8e2);
+}
+
+/* Links */
+.prose a {
+  color: #4f46e5;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose a:hover {
+  color: #3730a3;
+}
+
+/* Tables */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 12px;
+  border: 1px solid rgba(186, 199, 191, 0.52);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.prose th {
+  background: rgba(244, 248, 245, 0.94);
+  color: var(--qa-text-sub, #617068);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 10.5px;
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid rgba(186, 199, 191, 0.42);
+}
+
+.prose td {
+  padding: 6px 8px;
+  color: var(--qa-text-main, #2d3a35);
+  border-bottom: 1px solid rgba(186, 199, 191, 0.32);
+}
+
+.prose tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── Syntax Highlighter wrapper ── */
+.codeBlock {
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(45, 64, 57, 0.82);
+  overflow: hidden;
+}
+
+.codeBlock pre {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+.codeBlockCode {
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+
+/* Task list checkboxes (GFM) */
+.prose input[type="checkbox"] {
+  margin-right: 6px;
+  accent-color: #4f46e5;
+}
+
+/* Strikethrough (GFM) */
+.prose del {
+  color: var(--qa-text-light, #9bada4);
+  text-decoration: line-through;
+}

@@ -1,0 +1,316 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 16px;
+}
+
+.modal {
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid #d6dfef;
+  background: #ffffff;
+  box-shadow: 0 16px 44px rgba(2, 12, 27, 0.24);
+  padding: 16px;
+}
+
+.header {
+  margin-bottom: 10px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #17233b;
+}
+
+.subtitle {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #556482;
+}
+
+.metaGrid {
+  border: 1px solid #e1e8f5;
+  border-radius: 10px;
+  padding: 10px;
+  background: #f8fbff;
+}
+
+.metaRow {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.metaKey {
+  font-size: 12px;
+  color: #5b6d8c;
+}
+
+.metaValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d2a44;
+}
+
+.metaValuePath {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 12px;
+  color: #1f2f4c;
+  word-break: break-word;
+}
+
+.fieldBlock {
+  margin-top: 12px;
+}
+
+.fieldLabel {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2e4a;
+}
+
+.required {
+  color: #c43f3f;
+}
+
+.fieldInput,
+.fieldTextarea {
+  width: 100%;
+  border: 1px solid #ccd7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #1a2741;
+  background: #ffffff;
+}
+
+.fieldTextarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.helperText {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #5e7192;
+}
+
+.checkCard {
+  margin-top: 12px;
+  border: 1px solid #d7e4d8;
+  border-radius: 12px;
+  background: #f6fbf6;
+  padding: 11px 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: #1f2e4a;
+  cursor: pointer;
+}
+
+.checkCard input {
+  margin-top: 3px;
+}
+
+.checkCard span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.checkCard strong {
+  font-size: 13px;
+}
+
+.checkCard small {
+  color: #5e7192;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.fieldInput:focus,
+.fieldTextarea:focus {
+  outline: none;
+  border-color: #4f6bd9;
+  box-shadow: 0 0 0 2px rgba(79, 107, 217, 0.2);
+}
+
+.errorText {
+  margin-top: 6px;
+  color: #b42f42;
+  font-size: 12px;
+}
+
+.actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cancelButton,
+.confirmButton {
+  border-radius: 10px;
+  border: 1px solid #c9d6ee;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancelButton {
+  background: #f7f9fd;
+  color: #2a3a5a;
+}
+
+.confirmButton {
+  background: #4f6bd9;
+  color: #ffffff;
+  border-color: #4f6bd9;
+}
+
+.cancelButton:disabled,
+.confirmButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.66;
+}
+
+:global(.theme-dark) .modal {
+  background: #18202b;
+  border-color: #334156;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+:global(.theme-dark) .title {
+  color: #f3f5f9;
+}
+
+:global(.theme-dark) .subtitle {
+  color: #b4c0d2;
+}
+
+:global(.theme-dark) .metaGrid {
+  border-color: #334156;
+  background: #1f2835;
+}
+
+:global(.theme-dark) .metaKey {
+  color: #a2aec4;
+}
+
+:global(.theme-dark) .metaValue,
+:global(.theme-dark) .metaValuePath,
+:global(.theme-dark) .fieldLabel {
+  color: #f3f5f9;
+}
+
+:global(.theme-dark) .fieldInput,
+:global(.theme-dark) .fieldTextarea {
+  background: #141b25;
+  color: #e6ecf4;
+  border-color: #44536c;
+}
+
+:global(.theme-dark) .helperText {
+  color: #a2aec4;
+}
+
+:global(.theme-dark) .checkCard {
+  background: #1f2835;
+  border-color: #3b5545;
+  color: #f3f5f9;
+}
+
+:global(.theme-dark) .checkCard small {
+  color: #a2aec4;
+}
+
+:global(.theme-dark) .fieldInput:focus,
+:global(.theme-dark) .fieldTextarea:focus {
+  border-color: #89a0ff;
+  box-shadow: 0 0 0 2px rgba(137, 160, 255, 0.18);
+}
+
+:global(.theme-dark) .cancelButton {
+  background: #1f2835;
+  color: #d7e1f0;
+  border-color: #44536c;
+}
+
+@media (prefers-color-scheme: dark) {
+  .modal {
+    background: #18202b;
+    border-color: #334156;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  }
+
+  .title {
+    color: #f3f5f9;
+  }
+
+  .subtitle {
+    color: #b4c0d2;
+  }
+
+  .metaGrid {
+    border-color: #334156;
+    background: #1f2835;
+  }
+
+  .metaKey {
+    color: #a2aec4;
+  }
+
+  .metaValue,
+  .metaValuePath {
+    color: #f3f5f9;
+  }
+
+  .fieldLabel {
+    color: #f3f5f9;
+  }
+
+  .fieldInput,
+  .fieldTextarea {
+    background: #141b25;
+    color: #e6ecf4;
+    border-color: #44536c;
+  }
+
+  .helperText {
+    color: #a2aec4;
+  }
+
+  .checkCard {
+    background: #1f2835;
+    border-color: #3b5545;
+    color: #f3f5f9;
+  }
+
+  .checkCard small {
+    color: #a2aec4;
+  }
+
+  .fieldInput:focus,
+  .fieldTextarea:focus {
+    border-color: #89a0ff;
+    box-shadow: 0 0 0 2px rgba(137, 160, 255, 0.18);
+  }
+
+  .cancelButton {
+    background: #1f2835;
+    color: #d7e1f0;
+    border-color: #44536c;
+  }
+}

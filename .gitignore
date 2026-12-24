@@ -1,0 +1,115 @@
+# dependencies + tool caches — any node_modules at any depth (incl. a stray root one
+# created by running vitest/npm outside apps/dashboard-web)
+node_modules/
+
+# web
+apps/dashboard-web/node_modules
+apps/dashboard-web/.next
+apps/dashboard-web/out
+apps/dashboard-web/dist
+apps/dashboard-web/.worker-dist
+apps/dashboard-web/*.log
+apps/dashboard-web/*.tsbuildinfo
+
+# python
+apps/playwright-worker/.venv
+apps/playwright-worker/__pycache__
+apps/playwright-worker/.pytest_cache
+apps/playwright-worker/.pytest-tmp/
+apps/playwright-worker/.pytest-tmp-*/
+apps/playwright-worker/.pytest-cache-*/
+apps/playwright-worker/tmp-pytest-*/
+apps/playwright-worker/tmp_pytest_*/
+apps/playwright-worker/.tmp_pytest_cleanup*/
+apps/playwright-worker/.tmp_pytest_html_r2*/
+apps/playwright-worker/.tmp-pytest-r2-*/
+apps/playwright-worker/reports
+apps/playwright-worker/artifacts
+apps/playwright-worker/allure-results
+apps/playwright-worker/allure-report
+apps/playwright-worker/migration_backup/
+
+# backups (database dumps)
+backups/
+
+# root temporary pytest directories
+.tmp-pytest-*/
+.tmp_pytest_*/
+
+# root reports
+reports
+pytest-cache-files-*/
+pytest-tmp*/
+
+# ============================================
+# ENVIRONMENT FILES (NEVER TRACK SECRETS)
+# ============================================
+.env
+.env.local
+.env.staging
+.env.production
+*.local
+apps/playwright-worker/.env
+apps/playwright-worker/.env.local
+apps/playwright-worker/.env.staging
+apps/playwright-worker/.env.production
+apps/dashboard-web/.env
+apps/dashboard-web/.env.local
+apps/dashboard-web/.env.staging
+apps/dashboard-web/.env.production
+
+# Keep .env.example files tracked (safe placeholders)
+!.env.example
+!apps/playwright-worker/.env.example
+!apps/dashboard-web/.env.example
+
+# ============================================
+# CREDENTIALS & KEYS (NEVER TRACK)
+# ============================================
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets.json
+secrets.yaml
+secrets.yml
+credentials.json
+credentials.yaml
+credentials.yml
+service-account*.json
+.DS_Store
+*.pyc
+*.pyo
+apps/playwright-worker/projects/newproject/__init__.py
+apps/playwright-worker/projects/newproject/conftest.py
+apps/playwright-worker/projects/newproject/pages/__init__.py
+apps/playwright-worker/projects/newproject/tests/__init__.py
+apps/playwright-worker/projects/newproject/tests/test_conftest_payload_guard.py
+apps/playwright-worker/projects/newproject/tests/test_placeholder.py
+apps/playwright-worker/workspaces/*/projects/*/.automation-platform/create-scenarios-snapshots/*
+.playwright-cli/*
+.playwright-cli/page-2026-05-03T02-21-28-657Z.yml
+docs/write_sec_guide.py
+docs/write_guide.py
+docs/test_write.txt
+docs/security-remediation-guide.md
+docs/sec_guide_part1.md
+docs/_test_write.txt
+.playwright-mcp/page-2026-06-16T08-38-49-255Z.yml
+.playwright-mcp/*
+CLAUDE.md
+skills-lock.json
+.agents/skills/deep-agents-memory/SKILL.md
+.agents/skills/memory-merger/SKILL.md
+.claude/settings.local.json
+.claude/skills/memory-merger/SKILL.md
+.claude/skills/deep-agents-memory/SKILL.md
+fix.py
+fix2.py
+.claude/settings.local.json
+apps/dashboard-web/nul
+
+# local tool output, logs, security scan reports
+.codex-local/
+/tmp/

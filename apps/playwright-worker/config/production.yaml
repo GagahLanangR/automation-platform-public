@@ -1,0 +1,28 @@
+# =========================================
+# Environment Configuration - PRODUCTION
+# =========================================
+
+environment: "production"
+
+# Keep this for backward compatibility with existing tests
+base_url: "https://app.example.com/"
+
+# Recommended: maintain all URLs in one map
+urls:
+  default_project: "demo_web"
+  projects:
+    demo_web: "https://app.example.com/"
+    account_login: "https://account.example.com/login"
+
+timeout: 30000
+navigation_timeout: 60000
+
+browser:
+  name: "chromium"
+  headless: true
+
+screenshot:
+  enabled: true
+
+retry:
+  max_retry: 0

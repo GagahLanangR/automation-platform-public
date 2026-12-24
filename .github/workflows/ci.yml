@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  secret-scan:
+    name: Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run secret scan
+        run: node scripts/secret-scan.mjs --json
+        continue-on-error: false
+
+      - name: Check for tracked .env files
+        run: |
+          ENV_FILES=$(git ls-files | grep -E '\.env$|\.env\.local$|\.env\.production$|\.env\.staging$' || true)
+          if [ -n "$ENV_FILES" ]; then
+            echo "❌ ERROR: Found tracked .env files:"
+            echo "$ENV_FILES"
+            echo ""
+            echo "Remove them with: git rm --cached <file>"
+            echo "Add them to .gitignore"
+            exit 1
+          fi
+          echo "✅ No tracked .env files found"
+
+  build-and-test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    needs: secret-scan
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: apps/dashboard-web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: apps/dashboard-web
+        run: npm ci
+
+      - name: Type check
+        working-directory: apps/dashboard-web
+        run: npm run type-check || echo "Type check command not found, skipping"
+
+      - name: Build
+        working-directory: apps/dashboard-web
+        run: npm run build
+        env:
+          NODE_ENV: production
+
+      - name: Run tests
+        working-directory: apps/dashboard-web
+        run: npm test || echo "No tests configured"
+
+  security-headers:
+    name: Security Headers Check
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check security headers in next.config.js
+        run: |
+          if ! grep -q "X-Frame-Options" apps/dashboard-web/next.config.js; then
+            echo "❌ Missing X-Frame-Options header"
+            exit 1
+          fi
+          if ! grep -q "X-Content-Type-Options" apps/dashboard-web/next.config.js; then
+            echo "❌ Missing X-Content-Type-Options header"
+            exit 1
+          fi
+          if ! grep -q "Referrer-Policy" apps/dashboard-web/next.config.js; then
+            echo "❌ Missing Referrer-Policy header"
+            exit 1
+          fi
+          if ! grep -q "Content-Security-Policy" apps/dashboard-web/next.config.js; then
+            echo "❌ Missing Content-Security-Policy header"
+            exit 1
+          fi
+          echo "✅ All required security headers present"

@@ -1,0 +1,27 @@
+# =========================================
+# Environment Configuration - DEMO
+# =========================================
+
+environment: "demo"
+
+# Recommended multi-project URL structure
+urls:
+  default_project: "demo_web"
+  projects:
+    demo_web: "https://demo-app.example.com/"
+    account_login_sso: "https://demo-account.example.com/login"
+    CRM: "https://demo-crm.example.com/login"
+    CMS: "https://demo-cms-v3.example.com/login"
+
+timeout: 30000
+navigation_timeout: 60000
+
+browser:
+  name: "chromium"
+  headless: false
+
+screenshot:
+  enabled: true
+
+retry:
+  max_retry: 0

@@ -1,0 +1,196 @@
+.panel {
+  margin: 16px 0;
+  background: var(--qa-bg-surface);
+  border: 1px solid var(--qa-border-default);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--qa-border-default);
+  background: var(--qa-bg-surface-elevated);
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--qa-text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.titleIcon {
+  color: #6366f1;
+}
+
+.dismissButton {
+  background: transparent;
+  border: none;
+  color: var(--qa-text-tertiary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.dismissButton:hover {
+  background: var(--qa-bg-surface-hover);
+  color: var(--qa-text-secondary);
+}
+
+.chatArea {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.message {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  max-width: 90%;
+}
+
+.messageUser {
+  align-self: flex-end;
+  background: #eef2ff;
+  color: #1e1b4b;
+  border-bottom-right-radius: 2px;
+}
+
+.messageAssistant {
+  align-self: flex-start;
+  background: #f8fafc;
+  color: var(--qa-text-main);
+  border: 1px solid var(--qa-border-default);
+  border-bottom-left-radius: 2px;
+}
+
+.inputArea {
+  padding: 12px 16px;
+  border-top: 1px solid var(--qa-border-default);
+  display: flex;
+  gap: 8px;
+  background: var(--qa-bg-surface);
+  border-radius: 0 0 8px 8px;
+}
+
+.input {
+  flex: 1;
+  border: 1px solid var(--qa-border-default);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  background: var(--qa-bg-surface);
+  color: var(--qa-text-main);
+}
+
+.input:focus {
+  outline: 2px solid #6366f1;
+  outline-offset: -1px;
+}
+
+.sendButton {
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sendButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Plan Preview Styles */
+.planPreview {
+  margin-top: 12px;
+  border: 1px solid var(--qa-border-default);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--qa-bg-surface);
+}
+
+.planHeader {
+  background: #f8fafc;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--qa-border-default);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--qa-text-main);
+}
+
+.planContent {
+  padding: 12px;
+}
+
+.planSummary {
+  font-size: 13px;
+  color: var(--qa-text-secondary);
+  margin-bottom: 12px;
+}
+
+.stepList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.stepItem {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--qa-text-main);
+}
+
+.stepNumber {
+  color: var(--qa-text-tertiary);
+  font-weight: 600;
+  min-width: 16px;
+}
+
+.planActions {
+  display: flex;
+  gap: 8px;
+}
+
+.applyButton {
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.applyButton:hover {
+  background: #059669;
+}
+
+.warningBox {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #fffbeb;
+  border: 1px solid #fef3c7;
+  border-left: 3px solid #f59e0b;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #92400e;
+}

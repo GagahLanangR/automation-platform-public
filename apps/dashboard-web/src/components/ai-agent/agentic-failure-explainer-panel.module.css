@@ -1,0 +1,301 @@
+.aiAgentFailureExplainerPanel {
+  position: relative;
+  margin: 16px 0;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aiAgentMessageBubble {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.aiAgentAvatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  border-radius: 50%;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.aiAgentContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.aiAgentNarrative {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.aiAgentNarrative p {
+  margin: 0 0 8px 0;
+}
+
+.aiAgentNarrative p:last-child {
+  margin-bottom: 0;
+}
+
+.aiAgentTechnicalDetails {
+  margin: 12px 0;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.aiAgentTechnicalDetails summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.aiAgentTechnicalDetails pre {
+  margin: 0;
+  overflow-x: auto;
+  color: #64748b;
+}
+
+.aiAgentConfidence {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.confidenceLabel {
+  color: #475569;
+  font-weight: 500;
+}
+
+.confidenceValue {
+  color: #0369a1;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.aiAgentDismissHint {
+  margin-top: 8px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.aiAgentDismissHint kbd {
+  padding: 2px 6px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.aiAgentActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.aiAgentActionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.aiAgentActionButton:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.aiAgentActionButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.aiAgentActionButtonPrimary {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  border: none;
+}
+
+.aiAgentActionButtonPrimary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.aiAgentActionButtonSecondary {
+  background: white;
+}
+
+.aiAgentActionButtonDismiss {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+.aiAgentActionButtonDismiss:hover:not(:disabled) {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.aiAgentLoading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aiAgentSpinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.aiAgentActionIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* User Tier Variations */
+.aiAgentFailureExplainerPanel.firstTimeUser .aiAgentNarrative {
+  font-size: 15px;
+  color: #1e293b;
+}
+
+.aiAgentFailureExplainerPanel.returningUser .aiAgentNarrative {
+  font-size: 14px;
+  color: #334155;
+}
+
+.aiAgentFailureExplainerPanel.powerUser .aiAgentNarrative {
+  font-size: 13px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  line-height: 1.5;
+}
+
+/* Phase 2 — Feedback Row */
+.aiAgentFeedbackRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+.aiAgentFeedbackLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  margin-right: 4px;
+}
+
+.aiAgentFeedbackButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.aiAgentFeedbackButton:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  transform: scale(1.05);
+}
+
+.aiAgentFeedbackButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.aiAgentFeedbackButtonActive {
+  background: #dbeafe;
+  border-color: #3b82f6;
+}
+
+.aiAgentFeedbackAck {
+  margin-top: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #16a34a;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 6px;
+}
+
+/* Phase 2 — Signature hint (debug only) */
+.aiAgentSignatureHint {
+  margin-top: 8px;
+  font-size: 10px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  color: #94a3b8;
+  opacity: 0.6;
+  text-align: right;
+}

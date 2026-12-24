@@ -1,0 +1,21 @@
+export const STEP6_CTA_LABELS = {
+  applyPageDraft: 'Simpan draft page ke file',
+  useCurrentEditorFile: 'Gunakan file yang sedang dibuka',
+  applyAiReviewedPage: 'Terapkan hasil review AI untuk page',
+  generateTestDraft: 'Buat draft test',
+  applyTestDraft: 'Simpan draft test ke file',
+  applyAiReviewedTest: 'Terapkan hasil review AI untuk test',
+  runConfigRecommendation: 'Cek rekomendasi konfigurasi',
+  runFinalAiFlow: 'Jalankan review AI lengkap',
+  writeSelectedFiles: 'Simpan file yang dipilih',
+  saveToTestScenarios: 'Simpan ke daftar test scenario',
+  openInTestScenarios: 'Buka di daftar test scenario',
+  runValidationRun: 'Validasi scenario ini',
+  // Backward-compatible alias; gunakan runValidationRun untuk UI baru.
+  runSmokeTest: 'Validasi scenario ini',
+  runAiPageReview: 'Review page dengan AI',
+  runAiTestReview: 'Review test dengan AI',
+  applyProjectConftestPatch: 'Terapkan update konfigurasi project',
+  previewOnly: 'Lihat preview saja',
+  selectiveApply: 'Pilih perubahan yang ingin diterapkan',
+} as const;

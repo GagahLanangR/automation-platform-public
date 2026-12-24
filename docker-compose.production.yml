@@ -1,0 +1,79 @@
+# Production Docker Compose — full VPS self-hosted stack
+#
+# Components:
+#   dashboard   : Next.js app (port 3000, behind nginx)
+#   nginx       : TLS terminator, reverse-proxies dashboard + worker Remote API
+#
+# The Playwright worker itself runs via systemd (see apps/playwright-worker/deploy/).
+#
+# PREREQUISITES (run once on the VPS):
+#   # Install TLS certs (certbot / Let's Encrypt)
+#   certbot certonly --webroot -w /var/www/certbot -d dashboard.yourcompany.com
+#
+# USAGE:
+#   cp apps/dashboard-web/.env.production.example apps/dashboard-web/.env.production.local
+#   # (edit .env.production.local with real secrets)
+#   docker compose -f docker-compose.production.yml up -d
+#   docker compose -f docker-compose.production.yml logs -f
+
+networks:
+  automation-internal:
+    driver: bridge
+
+services:
+  # ── Dashboard (Next.js) ────────────────────────────────────────────────────
+  dashboard:
+    build:
+      context: .
+      dockerfile: apps/dashboard-web/Dockerfile
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-https://dashboard.yourcompany.com}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+    image: automation-dashboard:latest
+    container_name: automation-dashboard
+    restart: unless-stopped
+    env_file:
+      - apps/dashboard-web/.env.production.local
+    expose:
+      - "3000"
+    networks:
+      - automation-internal
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+  # ── nginx (TLS terminator + reverse proxy) ─────────────────────────────────
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: automation-nginx
+    restart: unless-stopped
+    depends_on:
+      dashboard:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./apps/playwright-worker/deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro
+    networks:
+      - automation-internal
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

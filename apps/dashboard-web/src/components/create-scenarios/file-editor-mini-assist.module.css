@@ -1,0 +1,392 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(186, 199, 191, 0.7);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at top right, rgba(120, 148, 168, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 250, 248, 0.98));
+  box-shadow:
+    0 18px 34px rgba(45, 58, 53, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.cardHeader {
+  padding: 14px 16px 13px;
+  border-bottom: 1px solid rgba(186, 199, 191, 0.48);
+  background:
+    linear-gradient(180deg, rgba(244, 248, 245, 0.96), rgba(255, 255, 255, 0.94));
+}
+
+.cardTitle {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--qa-text-main, #2d3a35);
+}
+
+.cardDesc {
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--qa-text-light, #92a198);
+}
+
+.cardBody {
+  padding: 14px 16px 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.contextGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.contextFileRow {
+  display: grid;
+  gap: 6px;
+}
+
+.fieldControl,
+.textArea {
+  width: 100%;
+  border: 1px solid rgba(186, 199, 191, 0.82);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--qa-text-main, #2d3a35);
+  font-size: 11px;
+  line-height: 1.5;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.fieldControl {
+  border-radius: 14px;
+  padding: 9px 11px;
+}
+
+.textArea {
+  min-height: 104px;
+  border-radius: 16px;
+  padding: 11px 12px;
+  resize: vertical;
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+.fieldControl:disabled {
+  background: rgba(247, 250, 248, 0.94);
+  color: #a5b4ac;
+}
+
+.fieldControl:focus,
+.textArea:focus {
+  outline: none;
+  border-color: rgba(120, 160, 120, 0.34);
+  box-shadow: 0 0 0 4px rgba(120, 160, 120, 0.14);
+}
+
+.contextFilePath,
+.contextItem {
+  border: 1px solid rgba(186, 199, 191, 0.58);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.contextFilePath {
+  padding: 10px 11px;
+  font-size: 11px;
+  color: var(--qa-text-main, #2d3a35);
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.contextItem {
+  padding: 9px 10px;
+}
+
+.contextLabel {
+  display: block;
+  font-size: 10px;
+  color: var(--qa-text-light, #92a198);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.contextValue {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--qa-text-main, #2d3a35);
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.contextFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.contextMeta,
+.smallMuted {
+  font-size: 11px;
+  color: var(--qa-text-light, #92a198);
+}
+
+.pillRow,
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill,
+.button {
+  appearance: none;
+  border: 1px solid rgba(186, 199, 191, 0.82);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--qa-text-sub, #66756d);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.pill {
+  padding: 7px 11px;
+}
+
+.button {
+  padding: 8px 12px;
+}
+
+.pill:hover,
+.button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(120, 160, 120, 0.34);
+  box-shadow: 0 10px 18px rgba(45, 58, 53, 0.08);
+  color: var(--qa-text-main, #2d3a35);
+}
+
+.pillActive,
+.buttonPrimary {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--qa-sage-400, #78a077), var(--qa-mist-400, #7894a8));
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(99, 133, 120, 0.18);
+}
+
+.buttonDanger {
+  background: rgba(251, 239, 239, 0.96);
+  border-color: rgba(201, 121, 121, 0.28);
+  color: var(--qa-rose-deep, #c97b7b);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.snippet {
+  margin: 0;
+  border: 1px solid rgba(45, 64, 57, 0.82);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(24, 34, 30, 0.98), rgba(16, 24, 21, 0.98));
+  padding: 13px 14px;
+  max-height: 240px;
+  overflow: auto;
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #edf3ef;
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+.list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--qa-text-sub, #66756d);
+}
+
+.warnBox,
+.infoBox {
+  border-radius: 15px;
+  padding: 10px 12px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.warnBox {
+  border: 1px solid rgba(201, 121, 121, 0.28);
+  background: rgba(251, 239, 239, 0.96);
+  color: var(--qa-rose-deep, #c97b7b);
+}
+
+.infoBox {
+  border: 1px solid rgba(120, 160, 120, 0.26);
+  background: rgba(232, 241, 233, 0.96);
+  color: var(--qa-sage-500, #5a8a5a);
+}
+
+.selectorTable {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border: 1px solid rgba(186, 199, 191, 0.52);
+  border-radius: 16px;
+  font-size: 11px;
+}
+
+.selectorTable th,
+.selectorTable td {
+  border: 1px solid rgba(186, 199, 191, 0.42);
+  padding: 8px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.selectorTable th {
+  background: linear-gradient(180deg, rgba(244, 248, 245, 0.94), rgba(255, 255, 255, 0.92));
+  color: var(--qa-text-sub, #66756d);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.selectorTable td {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--qa-text-main, #2d3a35);
+}
+
+@media (max-width: 1180px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .contextGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .cardHeader,
+  .cardBody {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+}
+
+:global(.theme-dark) .card {
+  border-color: rgba(79, 112, 104, 0.38);
+  background:
+    radial-gradient(circle at top right, rgba(107, 153, 136, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(23, 33, 32, 0.98), rgba(18, 27, 26, 0.96));
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+:global(.theme-dark) .cardHeader,
+:global(.theme-dark) .selectorTable th {
+  border-color: rgba(79, 112, 104, 0.28);
+  background: linear-gradient(180deg, rgba(29, 41, 39, 0.96), rgba(23, 33, 32, 0.96));
+}
+
+:global(.theme-dark) .cardTitle,
+:global(.theme-dark) .contextValue,
+:global(.theme-dark) .contextFilePath,
+:global(.theme-dark) .fieldControl,
+:global(.theme-dark) .pill,
+:global(.theme-dark) .button,
+:global(.theme-dark) .snippet,
+:global(.theme-dark) .selectorTable td {
+  color: #edf3ef;
+}
+
+:global(.theme-dark) .cardDesc,
+:global(.theme-dark) .contextLabel,
+:global(.theme-dark) .contextMeta,
+:global(.theme-dark) .smallMuted,
+:global(.theme-dark) .list,
+:global(.theme-dark) .selectorTable th {
+  color: #8ba198;
+}
+
+:global(.theme-dark) .fieldControl,
+:global(.theme-dark) .textArea,
+:global(.theme-dark) .contextFilePath,
+:global(.theme-dark) .contextItem,
+:global(.theme-dark) .pill,
+:global(.theme-dark) .button,
+:global(.theme-dark) .selectorTable,
+:global(.theme-dark) .selectorTable th,
+:global(.theme-dark) .selectorTable td {
+  border-color: rgba(79, 112, 104, 0.34);
+}
+
+:global(.theme-dark) .fieldControl,
+:global(.theme-dark) .textArea,
+:global(.theme-dark) .pill,
+:global(.theme-dark) .button,
+:global(.theme-dark) .contextItem,
+:global(.theme-dark) .selectorTable td {
+  background: rgba(31, 45, 39, 0.92);
+}
+
+:global(.theme-dark) .fieldControl:disabled {
+  background: rgba(23, 33, 32, 0.82);
+  color: #6f847b;
+}
+
+:global(.theme-dark) .fieldControl:focus,
+:global(.theme-dark) .textArea:focus {
+  border-color: rgba(107, 153, 136, 0.42);
+  box-shadow: 0 0 0 4px rgba(107, 153, 136, 0.16);
+}
+
+:global(.theme-dark) .contextFilePath {
+  background: rgba(23, 33, 32, 0.9);
+}
+
+:global(.theme-dark) .pillActive,
+:global(.theme-dark) .buttonPrimary {
+  background: linear-gradient(135deg, #6b9988, #87afc9);
+  border-color: transparent;
+  color: #f7fafc;
+}
+
+:global(.theme-dark) .buttonDanger,
+:global(.theme-dark) .warnBox {
+  background: rgba(102, 53, 53, 0.22);
+  border-color: rgba(179, 108, 108, 0.34);
+  color: #e3a490;
+}
+
+:global(.theme-dark) .infoBox {
+  background: rgba(79, 112, 104, 0.18);
+  border-color: rgba(107, 153, 136, 0.34);
+  color: #9bc2b3;
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="nova-shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#0f2f6b" />
+    </linearGradient>
+    <radialGradient id="nova-core" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="55%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#0891b2" />
+    </radialGradient>
+  </defs>
+  <path
+    d="M32 4 54 12v17c0 14.7-8.5 26.2-22 31C18.5 55.2 10 43.7 10 29V12L32 4Z"
+    fill="url(#nova-shield)"
+  />
+  <path
+    d="M32 10.5 48 16v12.4c0 10.6-5.7 19.2-16 23.6-10.3-4.4-16-13-16-23.6V16l16-5.5Z"
+    fill="rgba(255,255,255,0.94)"
+  />
+  <path
+    d="M32 15.5 36.8 27.2 49 32l-12.2 4.8L32 48.5l-4.8-11.7L15 32l12.2-4.8L32 15.5Z"
+    fill="url(#nova-core)"
+  />
+  <path
+    d="M32 20v24M20 32h24"
+    stroke="rgba(255,255,255,0.96)"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+</svg>
