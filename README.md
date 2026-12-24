@@ -22,39 +22,49 @@ Three processes share one PostgreSQL database:
 admin can read files the worker can read, including its env file. Only give admin access to people you
 trust, and keep the worker's Remote API (port 8787) off the public internet.
 
-## Installation
+## Installation (Windows)
 
-You need Node.js 20+, Python 3.11+, PostgreSQL 16+ with its `psql` client, and Git.
+Install these first:
 
-Commands are for Linux, macOS or Git Bash on Windows. On Windows, replace `.venv/bin/` with
-`.venv/Scripts/`.
+- [Git](https://git-scm.com/download/win)
+- [Node.js](https://nodejs.org/) 20 or newer
+- [Python](https://www.python.org/downloads/windows/) 3.11 or newer, with the `py` launcher
+- [PostgreSQL](https://www.postgresql.org/download/windows/) 16 or newer. Remember the password you
+  choose for the `postgres` user
+
+Run all commands in **PowerShell**.
 
 ### 1. Get the code
 
-```bash
+```powershell
 git clone https://github.com/GagahLanangR/automation-platform-public.git
 cd automation-platform-public
 ```
 
 ### 2. Create the database
 
-Run this as a PostgreSQL administrator (on Linux, start `psql` with `sudo -u postgres psql`). Choose
-your own password. Letters and digits only are easiest, because it goes into a URL.
+Make `psql` available in this window. Change `17` if you installed another version:
 
-```sql
-create role automation login password 'CHANGE_ME';
-create database automation_platform owner automation;
+```powershell
+$env:Path += ";C:\Program Files\PostgreSQL\17\bin"
+$env:PGCLIENTENCODING = "UTF8"
 ```
 
-Then load the schema and seed data and create the first admin account, **in this order**, from the
-repository root:
+Create the database. Replace `CHANGE_ME` with your own password, letters and digits only. `psql` asks for
+the `postgres` password each time:
 
-```bash
-export DATABASE_URL='postgresql://automation:CHANGE_ME@localhost:5432/automation_platform'
+```powershell
+psql -U postgres -h localhost -c "create role automation login password 'CHANGE_ME'"
+psql -U postgres -h localhost -c "create database automation_platform owner automation"
+```
 
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f docs/sql/schema.sql
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f docs/sql/seed.sql
-psql "$DATABASE_URL" -f docs/sql/create-admin.sql
+Load the schema and seed data and create the first admin account, **in this order**:
+
+```powershell
+$db = "postgresql://automation:CHANGE_ME@localhost:5432/automation_platform"
+psql $db -v ON_ERROR_STOP=1 -q -f docs/sql/schema.sql
+psql $db -v ON_ERROR_STOP=1 -q -f docs/sql/seed.sql
+psql $db -f docs/sql/create-admin.sql
 ```
 
 The last command asks for a workspace code (for example `demo`), an email and a password. The password
@@ -65,16 +75,27 @@ contains them.
 
 ### 3. Configure
 
-```bash
-cp apps/dashboard-web/.env.example apps/dashboard-web/.env.local
-cp apps/playwright-worker/.env.example apps/playwright-worker/.env
+```powershell
+Copy-Item apps/dashboard-web/.env.example apps/dashboard-web/.env.local
+Copy-Item apps/playwright-worker/.env.example apps/playwright-worker/.env
 ```
 
-Generate a separate value for each secret with `openssl rand -hex 32`, then fill in:
+This prints one random secret. Run it again for each `random` value in the table:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Open both files and fill in these values:
+
+```powershell
+notepad apps/dashboard-web/.env.local
+notepad apps/playwright-worker/.env
+```
 
 | Variable | Dashboard `.env.local` | Worker `.env` |
 |---|---|---|
-| `DATABASE_URL` | the URL from step 2 | same value |
+| `DATABASE_URL` | the `$db` address from step 2 | same value |
 | `WORKER_REMOTE_API_TOKEN` | random | **same value** |
 | `PROJECT_TEST_DATA_SECRET_KEY` | random | **same value** |
 | `AUTH_SESSION_SECRET` | random | |
@@ -91,30 +112,44 @@ Everything else can stay as it is. Optional settings:
 
 ### 4. Install
 
-```bash
+```powershell
 cd apps/dashboard-web
-npm ci
+npm.cmd ci
 
 cd ../playwright-worker
-python3 -m venv .venv          # Windows: py -3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m playwright install --with-deps chromium
+py -3 -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe -m playwright install chromium
+
+cd ../..
 ```
 
 ### 5. Start
 
-Use three terminals:
+Open three PowerShell windows in the `automation-platform-public` folder and keep them open.
 
-```bash
-# Terminal 1
-cd apps/dashboard-web && npm run dev
+Window 1, dashboard:
 
-# Terminal 2
-cd apps/playwright-worker && .venv/bin/python -m worker_runtime.remote_management_api
-
-# Terminal 3
-cd apps/playwright-worker && .venv/bin/python run_worker.py
+```powershell
+cd apps/dashboard-web
+npm.cmd run dev
 ```
+
+Window 2, Remote API:
+
+```powershell
+cd apps/playwright-worker
+.venv/Scripts/python.exe -m worker_runtime.remote_management_api
+```
+
+Window 3, queue worker:
+
+```powershell
+cd apps/playwright-worker
+.venv/Scripts/python.exe run_worker.py
+```
+
+Next time you only need this step.
 
 ### 6. Run your first test
 
@@ -136,76 +171,30 @@ Start these from `apps/dashboard-web` only if you use the feature:
 
 | Feature | Command |
 |---|---|
-| Scheduled test suites and failure emails | `npm run worker:suite-schedules` |
-| Auto Scenario Generator (needs AI) | `npm run worker:auto-scenario` |
-| AI final review (needs AI) | `npm run worker:final-review` |
-
-## Running on a Linux server
-
-Follow steps 1 to 4 on the server, with the code in `/opt/automation-platform`. Set
-`NEXT_PUBLIC_APP_URL` and `DASHBOARD_WEB_BASE_URL` to your public address **before** building.
-
-**Dashboard**, with [PM2](https://pm2.keymetrics.io/):
-
-```bash
-cd /opt/automation-platform/apps/dashboard-web
-npm run build
-pm2 start npm --name dashboard -- run start
-pm2 start ecosystem.suite-schedules.config.cjs   # only if you use schedules
-pm2 save && pm2 startup
-```
-
-`next start` prints a warning about `output: standalone`. You can ignore it.
-
-**Worker**, with systemd. The example units assume the user `ubuntu` and the path above; edit them if
-yours differ.
-
-```bash
-cd /opt/automation-platform/apps/playwright-worker/deploy
-sudo cp playwright-worker.service.example /etc/systemd/system/playwright-worker.service
-sudo cp playwright-worker-remote-api.service.example /etc/systemd/system/playwright-worker-remote-api.service
-sudo systemctl daemon-reload
-sudo systemctl enable --now playwright-worker playwright-worker-remote-api
-```
-
-**HTTPS**, with nginx. Create a site with this content, then run `sudo certbot --nginx`:
-
-```nginx
-server {
-    listen 80;
-    server_name dashboard.example.com;
-    client_max_body_size 16m;
-
-    location / {
-        proxy_pass http://127.0.0.1:3000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $remote_addr;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_read_timeout 120s;
-    }
-}
-```
-
-Open only ports 80 and 443 (and SSH) in the firewall. Ports 3000, 5432 and 8787 must not be reachable
-from the internet.
-
-The Docker files in this repository are not maintained. Use the steps above.
+| Scheduled test suites and failure emails | `npm.cmd run worker:suite-schedules` |
+| Auto Scenario Generator (needs AI) | `npm.cmd run worker:auto-scenario` |
+| AI final review (needs AI) | `npm.cmd run worker:final-review` |
 
 ## Troubleshooting
 
 | Problem | Check |
 |---|---|
+| `psql` is not recognized | Run the `$env:Path` command from step 2 again, with your PostgreSQL version |
 | Login fails with a server error | `DATABASE_URL` in `.env.local`, and that step 2 finished without errors |
-| Creating a project fails | The Remote API (terminal 2) is running and `WORKER_REMOTE_API_TOKEN` is the same in both files |
-| A test stays queued | The queue worker (terminal 3) is running and uses the same database |
-| `Executable doesn't exist` in a test log | Run the `playwright install` command from step 4 again, as the same user that runs the worker |
+| Creating a project fails | The Remote API (window 2) is running and `WORKER_REMOTE_API_TOKEN` is the same in both files |
+| A test stays queued | The queue worker (window 3) is running and uses the same database |
+| `Executable doesn't exist` in a test log | Run the `playwright install` command from step 4 again |
 
 ## Development checks
 
-```bash
-cd apps/dashboard-web && npm test && npx tsc --noEmit
-cd apps/playwright-worker && .venv/bin/python -m pytest tests
-node scripts/secret-scan.mjs     # from the repository root, before every push
+From the repository root:
+
+```powershell
+npm.cmd --prefix apps/dashboard-web test
+node scripts/secret-scan.mjs     # before every push
+
+cd apps/playwright-worker
+.venv/Scripts/python.exe -m pytest tests
 ```
 
 About 100 dashboard tests and 1 worker test fail in the current version. Compare your results with a clean

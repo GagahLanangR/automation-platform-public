@@ -11,10 +11,9 @@ to manage test files. Installation is described in the [main README](../../READM
 
 Run one project's tests without the queue, for example project `Shop` in workspace `demo`:
 
-```bash
-PYTHONPATH=workspaces/demo:. .venv/bin/python -m pytest workspaces/demo/projects/Shop/tests --headless
+```powershell
+$env:PYTHONPATH = "workspaces/demo;."
+.venv/Scripts/python.exe -m pytest workspaces/demo/projects/Shop/tests --headless
 ```
-
-On Windows, write `PYTHONPATH='workspaces/demo;.'` in Git Bash.
 
 Browser options: `--browser chromium|firefox|webkit`, `--headless`, `--env <name>`.
