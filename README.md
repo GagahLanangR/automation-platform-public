@@ -1,20 +1,41 @@
-# Automation Platform
+# NovaAssure Automation Platform
 
-Self-hosted test automation platform: a Next.js dashboard for creating, scheduling and reviewing
-browser tests, and a Python worker that runs them with pytest and Playwright.
+A self-hosted platform for browser test automation. Teams create tests in a web dashboard, and a Python
+worker runs them with pytest and Playwright. The interface is in Indonesian.
 
-- `apps/dashboard-web`: dashboard and API (Next.js)
-- `apps/playwright-worker`: queue worker and Remote API (Python)
-- `docs`: architecture and feature docs (mostly in Indonesian)
-- `docs/sql`: database schema and seed data
+![Creating a test scenario in the dashboard](docs/images/create-scenario.png)
 
-Three processes share one PostgreSQL database:
+## Features
 
-| Process | Port | Purpose |
-|---|---|---|
-| Dashboard | 3000 | Web UI and API |
-| Worker Remote API | 8787 | Lets the dashboard read and write test files. Keep it private |
-| Queue worker | none | Takes test runs from the queue and executes them |
+- **Create tests from a page**: scan a URL or record your actions, choose the steps, and get a
+  Playwright test with a page object. This works without AI.
+- **Run and review**: run tests through a queue, then check the history, logs, screenshots and HTML reports.
+- **Test data**: store data for each project, with encrypted secrets, and run one scenario once per data row.
+- **Test suites**: group tests, schedule them, and get an email when a scheduled run fails.
+- **Teams**: separate workspaces, with admin, member and super admin access.
+- **AI, optional**: extract test cases from requirement documents, draft scenarios from plain language,
+  and suggest fixes for failed tests.
+
+Some features are off in a new installation. See [Optional features](#optional-features).
+
+## How it works
+
+```text
+Browser ──> Dashboard (Next.js, port 3000) ──> PostgreSQL <── Queue worker (Python) ──> tested website
+                      │                                              │
+                      └──> Worker Remote API (port 8787) ──> test files on disk
+```
+
+1. The dashboard saves test files through the Remote API and adds a test run to the queue in PostgreSQL.
+2. The queue worker takes the run, starts pytest with Playwright, and writes the result to the database.
+3. The dashboard shows the result.
+
+| Folder | Contents |
+|---|---|
+| `apps/dashboard-web` | Dashboard and API: Next.js 15, React 18, TypeScript, Tailwind CSS |
+| `apps/playwright-worker` | Queue worker and Remote API: Python, pytest, Playwright |
+| `docs/sql` | Database schema and seed data |
+| `docs` | Feature and operations docs, partly in Indonesian |
 
 ## Security: read before hosting this for others
 
@@ -153,7 +174,7 @@ Next time you only need this step.
 
 ### 6. Run your first test
 
-1. Open <http://localhost:3000/login>. Choose the role **QA as (Admin)** and sign in with the
+1. Open <http://localhost:3000/login>. Choose the role **Admin Tim** and sign in with the
    email and password from step 2. Enter your workspace code in the field **Kode Akses**.
 2. Open **Buat Scenario** and click **+ Buat Baru** to create a project.
 3. Follow the steps: enter the page URL, scan it, choose the actions, generate the code, run the test.
@@ -165,15 +186,17 @@ the last step replaces that draft.
 Platform settings and workspaces are managed at `/superadmin`, using `SUPERADMIN_USERNAME` and
 `SUPERADMIN_PASSWORD`.
 
-## Background jobs
+## Optional features
 
-Start these from `apps/dashboard-web` only if you use the feature:
+Add the setting to `apps/dashboard-web/.env.local` and restart the dashboard. If a command is listed, run
+it in an extra PowerShell window in `apps/dashboard-web` and keep it open.
 
-| Feature | Command |
-|---|---|
-| Scheduled test suites and failure emails | `npm.cmd run worker:suite-schedules` |
-| Auto Scenario Generator (needs AI) | `npm.cmd run worker:auto-scenario` |
-| AI final review (needs AI) | `npm.cmd run worker:final-review` |
+| Feature | Setting | Command |
+|---|---|---|
+| Test suites | `TEST_SUITES_ENABLED=true` | |
+| Suite schedules and failure emails | `TEST_SUITES_ENABLED=true`, and `SMTP_*` for email | `npm.cmd run worker:suite-schedules` |
+| Auto Scenario Generator | `CREATE_SCENARIOS_AI_API_KEY` | `npm.cmd run worker:auto-scenario` |
+| AI final review | `CREATE_SCENARIOS_AI_API_KEY` | `npm.cmd run worker:final-review` |
 
 ## Troubleshooting
 
@@ -182,6 +205,7 @@ Start these from `apps/dashboard-web` only if you use the feature:
 | `psql` is not recognized | Run the `$env:Path` command from step 2 again, with your PostgreSQL version |
 | Login fails with a server error | `DATABASE_URL` in `.env.local`, and that step 2 finished without errors |
 | Creating a project fails | The Remote API (window 2) is running and `WORKER_REMOTE_API_TOKEN` is the same in both files |
+| Login is rejected | The role is **Admin Tim** and **Kode Akses** is the workspace code from step 2 |
 | A test stays queued | The queue worker (window 3) is running and uses the same database |
 | `Executable doesn't exist` in a test log | Run the `playwright install` command from step 4 again |
 
